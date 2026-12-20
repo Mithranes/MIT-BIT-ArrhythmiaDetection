@@ -7,6 +7,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import classification_report
 from ecg.data import (build_dataset, DS1, CLASSES, SEED, ROOT, MODELS_DIR, RESULTS_DIR)
 from ecg.model import ECGNetRR_2ch, augment
+import os
 
 
 def train_model(X2, rr_scaled, y, seed, epochs=10):
@@ -44,7 +45,8 @@ def predict_proba(model, X2, rr_scaled, bs=4096):
 
 def main(run_cv=True):
     random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
-    mlflow.set_tracking_uri(f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}")
+    mlflow.set_tracking_uri(os.environ.get(
+    "MLFLOW_TRACKING_URI", f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"))
     mlflow.set_experiment("ecg-arrhythmia")
 
     X2, RR, y, groups = build_dataset()

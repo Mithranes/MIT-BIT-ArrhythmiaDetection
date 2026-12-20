@@ -13,3 +13,4 @@ sample_request.json
 .venv*/
 models_backup_*/
 results_backup_*/
+mlflow_data/

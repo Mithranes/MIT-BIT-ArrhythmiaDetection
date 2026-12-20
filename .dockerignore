@@ -1,0 +1,11 @@
+.venv*/
+.git/
+data/
+notebooks/
+mlflow.db
+mlruns/
+mlflow_data/
+models_backup_*/
+results_backup_*/
+__pycache__/
+*.ipynb_checkpoints

@@ -4,14 +4,15 @@ import mlflow
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay
-
+import os
 from ecg.data import build_dataset, DS1, CLASSES, SEED, ROOT, MODELS_DIR, RESULTS_DIR
 from ecg.model import ECGNetRR_2ch
 from ecg.train import predict_proba
 
 
 def main():
-    mlflow.set_tracking_uri(f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}")
+    mlflow.set_tracking_uri(os.environ.get(
+    "MLFLOW_TRACKING_URI", f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"))
     mlflow.set_experiment("ecg-arrhythmia")
 
     X2, RR, y, groups = build_dataset()
