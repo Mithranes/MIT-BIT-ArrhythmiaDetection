@@ -1,0 +1,15 @@
+mlflow.db
+mlruns/
+mlartifacts/
+.venv/
+data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+sample_request.json
+.pytest_cache/
+.env
+.venv*/
+models_backup_*/
+results_backup_*/
